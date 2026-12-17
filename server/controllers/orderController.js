@@ -1,4 +1,5 @@
 import Order from '../models/Order.js';
+import User from '../models/User.js';
 import Product from '../models/Product.js';
 import Coupon from '../models/Coupon.js';
 import Cart from '../models/Cart.js';
@@ -35,6 +36,13 @@ export const checkoutSchema = z.object({
   couponCode: z.string().trim().max(30).optional().or(z.literal('')),
   saveAddress: z.boolean().optional(),
 });
+
+/** Links a guest order to an account with the same email, when one exists. */
+async function ownerFor(email) {
+  if (!email) return undefined;
+  const user = await User.findOne({ email: String(email).toLowerCase() }).select('_id');
+  return user?._id;
+}
 
 /** Takes stock only if it is there, in one atomic update per line. */
 async function reserveStock(line) {
@@ -126,7 +134,7 @@ export const createOrder = asyncHandler(async (req, res) => {
   let order;
   try {
     order = await Order.create({
-      user: req.user ? req.user._id : undefined,
+      user: req.user ? req.user._id : await ownerFor(customer.email),
       customer,
       shippingAddress,
       items: orderItems,
@@ -183,7 +191,10 @@ export const createOrder = asyncHandler(async (req, res) => {
 });
 
 export const myOrders = asyncHandler(async (req, res) => {
-  const orders = await Order.find({ user: req.user._id }).sort({ createdAt: -1 }).limit(50);
+  // Orders placed as a guest with the same email belong to the account too.
+  const orders = await Order.find({
+    $or: [{ user: req.user._id }, { 'customer.email': req.user.email }],
+  }).sort({ createdAt: -1 }).limit(50);
   return ok(res, { orders });
 });
 
