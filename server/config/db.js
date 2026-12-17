@@ -16,7 +16,12 @@ export async function connectDB() {
     mongoose.set('strictQuery', true);
     cached.promise = mongoose.connect(uri, {
       serverSelectionTimeoutMS: 12000,
-      maxPoolSize: Number(process.env.MONGO_POOL_MAX || 10),
+      // A small pool per function instance keeps an M0 cluster well inside its
+      // connection limit when several instances run at once.
+      maxPoolSize: Number(process.env.MONGO_POOL_MAX || 5),
+      minPoolSize: 0,
+      maxIdleTimeMS: 45000,
+      retryWrites: true,
       autoIndex: process.env.NODE_ENV !== 'production',
     }).then((m) => m);
   }
@@ -27,6 +32,25 @@ export async function connectDB() {
     throw err;
   }
   return cached.conn;
+}
+
+/**
+ * Atlas occasionally closes an idle pooled socket and the next operation on it
+ * fails with a TLS alert. Dropping the cached connection and reconnecting once
+ * turns that into a retry instead of a 500.
+ */
+export async function withDbRetry(fn) {
+  await connectDB();
+  try {
+    return await fn();
+  } catch (err) {
+    const retriable = /connection pool|tls|socket|topology|network/i.test(String(err?.message || ''));
+    if (!retriable) throw err;
+    cached.conn = null;
+    cached.promise = null;
+    await connectDB();
+    return fn();
+  }
 }
 
 export const isConnected = () => mongoose.connection.readyState === 1;

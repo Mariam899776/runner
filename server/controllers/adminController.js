@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { withDbRetry } from '../config/db.js';
 import Product from '../models/Product.js';
 import Category from '../models/Category.js';
 import Brand from '../models/Brand.js';
@@ -65,7 +66,7 @@ export const orderUpdateSchema = z.object({
 });
 
 export const dashboard = asyncHandler(async (req, res) => {
-  const [revenue, orders, products, customers, pending, lowStock, recent, bestSelling] = await Promise.all([
+  const [revenue, orders, products, customers, pending, lowStock, recent, bestSelling] = await withDbRetry(() => Promise.all([
     Order.aggregate([
       { $match: { status: { $in: ['confirmed', 'processing', 'shipped', 'delivered'] } } },
       { $group: { _id: null, total: { $sum: '$total' }, count: { $sum: 1 } } },
@@ -77,7 +78,7 @@ export const dashboard = asyncHandler(async (req, res) => {
     Product.find({ active: true, 'variants.stock': { $lte: 2 } }).select('name slug variants').limit(8),
     Order.find({}).sort({ createdAt: -1 }).limit(8).select('orderNumber customer total status createdAt'),
     Product.find({ active: true }).sort({ soldCount: -1 }).limit(5).select('name slug soldCount price images'),
-  ]);
+  ]));
 
   return ok(res, {
     revenue: revenue[0]?.total || 0,
