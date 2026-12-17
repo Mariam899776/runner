@@ -1,23 +1,17 @@
-# Product image credits
+# Image credits
 
-There is no third-party photography in this repository.
+Every product photograph in `client/public/images/products/` is an openly licensed stock photograph of a real shoe, cropped to a square and served from this repository. They are photographs of other makers' shoes, not RUNNER product shots, and no file is hotlinked. One photograph per product; photographer, licence and source page below.
 
-Every file in `client/public/images/products/` is a render of RUNNER's own procedural 3D
-sneaker, the same model the store shows in its interactive viewer
-(`client/src/components/three/ShoeModel.jsx`). The renders were captured headlessly through
-`client/render.html`, one per colourway, at 1000x1000 on a `#0B0B0B` studio background, then
-downscaled to 900x900 (and 460x460 thumbnails). The colourway's hex is the model's body colour,
-so the swatch and the picture can never disagree.
-
-Regenerate them with:
-
-    npm --prefix client run build
-    python3 -m http.server 5190 --directory client/dist &
-    # for each row of server/scripts/catalogue.js colours:
-    google-chrome --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader \
-      --window-size=1000,1000 --virtual-time-budget=7000 \
-      --screenshot=client/public/images/products/<slug>-<i>.png \
-      'http://localhost:5190/render.html?accent=%23FF5A1F&body=%23RRGGBB&cam=1.4,0.8,4.2&spin=-0.6'
-
-No licence applies because nothing is licensed in: the geometry and the lighting are defined in
-this repository.
+- **velocity-01-0.png** - 2023 Adidas Yeezy 350 V2 EF2905 (1).jpg - Jacek Halicki - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:2023_Adidas_Yeezy_350_V2_EF2905_(1).jpg
+- **pace-02-0.png** - 2023 Adidas Yeezy Boost 350 V2 MX Rock.jpg - Jacek Halicki - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:2023_Adidas_Yeezy_Boost_350_V2_MX_Rock.jpg
+- **daily-miles-0.png** - 2023 Adidas Yeezy 350 V2 EF2905 (3).jpg - Jacek Halicki - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:2023_Adidas_Yeezy_350_V2_EF2905_(3).jpg
+- **tempo-shift-0.png** - Paar sneakers, Nike, wit met roze, objectnr 91309-1-2.JPG - Nike - CC BY-SA 3.0 - https://commons.wikimedia.org/wiki/File:Paar_sneakers,_Nike,_wit_met_roze,_objectnr_91309-1-2.JPG
+- **nightline-street-0.png** - 2023 Adidas Yeezy 500 (1).jpg - Jacek Halicki - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:2023_Adidas_Yeezy_500_(1).jpg
+- **metro-low-0.png** - Superga Cotu Classic Sneaker 2750 Canvas blau (2).jpg - SPERA.de Designerschuhe, Taschen und Accessoires - CC BY 2.0 - https://commons.wikimedia.org/wiki/File:Superga_Cotu_Classic_Sneaker_2750_Canvas_blau_(2).jpg
+- **canvas-day-0.png** - Superga Cotu Classic Sneaker 2750 Canvas weiß (1).jpg - SPERA.de Designerschuhe, Taschen und Accessoires - CC BY 2.0 - https://commons.wikimedia.org/wiki/File:Superga_Cotu_Classic_Sneaker_2750_Canvas_weiß_(1).jpg
+- **court-classic-0.png** - Michael Kors Kristy Slide Sneaker 43S5KRFP3D Canvas - Kalbsleder weiß - gold (1) (16731491191).jpg - SPERA.de Designerschuhe, Taschen und Accessoires from Deutschland - CC BY 2.0 - https://commons.wikimedia.org/wiki/File:Michael_Kors_Kristy_Slide_Sneaker_43S5KRFP3D_Canvas_-_Kalbsleder_weiß_-_gold_(1)_(16731491191).jpg
+- **studio-low-0.png** - Superga Cotu Classic Sneaker 2750 S000010 Canvas taupe (1).jpg - SPERA.de Designerschuhe, Taschen und Accessoires - CC BY 2.0 - https://commons.wikimedia.org/wiki/File:Superga_Cotu_Classic_Sneaker_2750_S000010_Canvas_taupe_(1).jpg
+- **bone-runner-0.png** - Michael Kors Kristy Slide Sneaker 43S5KRFP3D Canvas - Kalbsleder weiß - gold (2) (16546594069).jpg - SPERA.de Designerschuhe, Taschen und Accessoires from Deutschland - CC BY 2.0 - https://commons.wikimedia.org/wiki/File:Michael_Kors_Kristy_Slide_Sneaker_43S5KRFP3D_Canvas_-_Kalbsleder_weiß_-_gold_(2)_(16546594069).jpg
+- **apex-trainer-0.png** - Oca-low-washed-black-contrast-thread-canvas-sneaker.png - CARIUMA - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Oca-low-washed-black-contrast-thread-canvas-sneaker.png
+- **court-grip-0.png** - Paar witte sneakers, merk G-Unit, maat 40, objectnr 87415-7.A-B.JPG - G-Unit - CC BY-SA 3.0 - https://commons.wikimedia.org/wiki/File:Paar_witte_sneakers,_merk_G-Unit,_maat_40,_objectnr_87415-7.A-B.JPG
+- **rim-high-0.png** - Converse Jack Purcell sneakers on white canvas.jpg - Mizael Contreras - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Converse_Jack_Purcell_sneakers_on_white_canvas.jpg

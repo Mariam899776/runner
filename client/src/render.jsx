@@ -33,6 +33,7 @@ function Frame() {
   return (
     <Canvas
       dpr={1}
+      flat
       gl={{ antialias: true, alpha: false, preserveDrawingBuffer: true }}
       camera={{ position: cam.position, fov: 30 }}
       onCreated={({ camera, gl, scene }) => {
@@ -44,10 +45,10 @@ function Frame() {
       }}
     >
       <color attach="background" args={['#0B0B0B']} />
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[4, 6, 3]} intensity={2.9} color="#fff6ec" />
-      <directionalLight position={[-4, 2.4, 2.5]} intensity={1.15} color="#cddcff" />
-      <spotLight position={[-3, 4.5, -3.6]} angle={0.85} penumbra={1} intensity={2.6} color={accent} />
+      <ambientLight intensity={0.42} />
+      <directionalLight position={[4, 6, 3]} intensity={1.75} color="#fff6ec" />
+      <directionalLight position={[-4, 2.4, 2.5]} intensity={0.75} color="#cddcff" />
+      <spotLight position={[-3, 4.5, -3.6]} angle={0.85} penumbra={1} intensity={1.9} color={accent} />
       <pointLight position={[0, -0.8, 3]} intensity={0.45} color="#ffffff" />
       <group position={[0, -0.42, 0]} scale={1} rotation={[0, spin, 0]}>
         <ShoeModel accent={accent} body={body} sole={sole} />

@@ -131,7 +131,7 @@ The product viewer is real Three.js geometry rendered by React Three Fiber: a sh
 These are the honest gaps in this build, written down rather than papered over:
 
 - **Card payments, image uploads and email are coded but switched off.** They need `STRIPE_SECRET_KEY`, `CLOUDINARY_*` and `SMTP_*` in the environment. Until then checkout offers cash on delivery only, product images are set by URL, and order emails are logged instead of sent. The admin Settings screen reads these states from the server.
-- **Product images are renders, not photographs.** Every product picture is the store's own procedural 3D sneaker, rendered headlessly in each colourway on a #0B0B0B studio background (`client/render.html`), so the swatch, the card and the 3D viewer always show the same shoe in the same colour. There is no stock photography and no third-party licence anywhere in the repo. `IMAGE-CREDITS.md` documents how to regenerate the set.
+- **Product images are openly licensed stock photographs** of real shoes, one distinct photo per product, cropped to a square and served from this repository. They are photographs of other makers' shoes, not RUNNER product shots, and some carry the maker's own label. Photographer, licence and source for every file are in `IMAGE-CREDITS.md`.
 - **The 3D shoe is procedural geometry**, not a licensed scan. Each product has a `model3d.url` slot that loads a licensed `.glb` in its place.
 - **The optional light theme is not built.** The store is dark only.
 - **Arabic covers the interface** (navigation, buttons, common labels) with RTL layout, not every page's long-form copy.
