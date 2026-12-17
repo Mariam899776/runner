@@ -5,6 +5,7 @@ import Navbar from '../components/Navbar.jsx';
 import Footer from '../components/Footer.jsx';
 import CartDrawer from '../components/CartDrawer.jsx';
 import ScrollProgress from '../components/ScrollProgress.jsx';
+import DbNotice from '../components/DbNotice.jsx';
 
 export default function MainLayout() {
   const location = useLocation();
@@ -15,6 +16,7 @@ export default function MainLayout() {
     <div className="flex min-h-screen flex-col">
       <ScrollProgress />
       <Navbar />
+      <DbNotice />
       <main className="flex-1 pt-16 md:pt-20">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
