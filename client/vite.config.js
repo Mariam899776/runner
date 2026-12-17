@@ -10,6 +10,7 @@ export default defineConfig({
   build: {
     target: 'es2020',
     rollupOptions: {
+      input: { main: 'index.html', render: 'render.html' },
       output: {
         manualChunks: {
           three: ['three', '@react-three/fiber', '@react-three/drei'],

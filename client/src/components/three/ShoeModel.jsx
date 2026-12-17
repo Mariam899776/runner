@@ -65,7 +65,7 @@ function extrude(shape, depth, bevel = 0.03) {
 const UPPER_WIDTH = 0.46;
 const SOLE_WIDTH = 0.5;
 
-export default function ShoeModel({ accent = '#FF5A1F', body = '#F1ECE2' }) {
+export default function ShoeModel({ accent = '#FF5A1F', body = '#F1ECE2', sole = '#F6F2E9' }) {
   const geo = useMemo(() => {
     const upper = extrude(upperProfile(), UPPER_WIDTH, 0.045);
     const midsole = extrude(footprint(1.0, 1.02), 0.13, 0.022);
@@ -117,7 +117,7 @@ export default function ShoeModel({ accent = '#FF5A1F', body = '#F1ECE2' }) {
 
       {/* midsole: light, so the silhouette reads on a black page */}
       <mesh geometry={geo.midsole} position={[0, 0.158, 0]} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow>
-        <meshStandardMaterial color="#F6F2E9" roughness={0.5} metalness={0.02} />
+        <meshStandardMaterial color={sole} roughness={0.5} metalness={0.02} />
       </mesh>
 
       <group position={[0, 0.09, 0]}>

@@ -1,13 +1,23 @@
-# Image credits
+# Product image credits
 
-Every product photograph in `client/public/images/products/` is openly licensed, served from this repository,
-and cropped to a square. No image is hotlinked. All seven are CC0 (public domain), from rawpixel via the
-Openverse index, which is why they can be used commercially without attribution - the credits are here anyway.
+There is no third-party photography in this repository.
 
-- **velocity-01-0.png** - One red high top shoe - by unknown - cc0 - https://www.rawpixel.com/image/11524261/one-red-high-top-shoe-with-blue-led-lights
-- **pace-02-0.png** - White sneaker pink LED lights - by unknown - cc0 - https://www.rawpixel.com/image/11524257/white-sneaker-with-pink-led-lights
-- **daily-miles-0.png** - White sneaker pink LED lights - by unknown - cc0 - https://www.rawpixel.com/image/11524416/white-sneaker-with-pink-led-lights
-- **tempo-shift-0.png** - White low top sneaker purple - by unknown - cc0 - https://www.rawpixel.com/image/11524393/white-low-top-sneaker-with-purple-led-lights
-- **nightline-street-0.png** - Black shoe green LED lights - by unknown - cc0 - https://www.rawpixel.com/image/11524399/black-shoe-with-green-led-lights-around-the-sole
-- **metro-low-0.png** - One pair red high top - by unknown - cc0 - https://www.rawpixel.com/image/11524161/photo-image-lights-blue-public-domain
-- **apex-trainer-0.png** - Black light shoes, showing insides - by unknown - cc0 - https://www.rawpixel.com/image/11524263/photo-image-light-public-domain-black
+Every file in `client/public/images/products/` is a render of RUNNER's own procedural 3D
+sneaker, the same model the store shows in its interactive viewer
+(`client/src/components/three/ShoeModel.jsx`). The renders were captured headlessly through
+`client/render.html`, one per colourway, at 1000x1000 on a `#0B0B0B` studio background, then
+downscaled to 900x900 (and 460x460 thumbnails). The colourway's hex is the model's body colour,
+so the swatch and the picture can never disagree.
+
+Regenerate them with:
+
+    npm --prefix client run build
+    python3 -m http.server 5190 --directory client/dist &
+    # for each row of server/scripts/catalogue.js colours:
+    google-chrome --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader \
+      --window-size=1000,1000 --virtual-time-budget=7000 \
+      --screenshot=client/public/images/products/<slug>-<i>.png \
+      'http://localhost:5190/render.html?accent=%23FF5A1F&body=%23RRGGBB&cam=1.4,0.8,4.2&spin=-0.6'
+
+No licence applies because nothing is licensed in: the geometry and the lighting are defined in
+this repository.

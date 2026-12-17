@@ -123,7 +123,9 @@ export default function Product() {
   }
 
   const images = product.images?.length ? product.images : ['/images/products/placeholder.png'];
-  const galleryImages = [images[gallery] || images[0], ...images].slice(0, 4);
+  const activeColorIndex = Math.max(0, product.colors?.findIndex((c) => c.name === color) ?? 0);
+  const shownImage = gallery === 0 ? (images[activeColorIndex] || images[0]) : (images[gallery] || images[0]);
+  const galleryImages = [shownImage, ...images].slice(0, 4);
   const hasModel = Boolean(product.model3d?.url);
 
   return (
