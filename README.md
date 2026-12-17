@@ -135,7 +135,79 @@ These are the honest gaps in this build, written down rather than papered over:
 - **The 3D shoe is procedural geometry**, not a licensed scan. Each product has a `model3d.url` slot that loads a licensed `.glb` in its place.
 - **The optional light theme is not built.** The store is dark only.
 - **Arabic covers the interface** (navigation, buttons, common labels) with RTL layout, not every page's long-form copy.
-- **The API section below is an overview**, not a full endpoint-by-endpoint reference.
+
+## API reference
+
+Base path `/api`. Every response is JSON: `{ "success": true, "data": ... }`, or `{ "success": false, "message": "..." }` on failure. Lists return `data` plus `meta` (`total`, `page`, `limit`, `pages`, `hasMore`). Auth is a JWT in an HttpOnly cookie set by the login endpoint; admin routes additionally require the account's role to be `admin`, checked in the database on every request.
+
+**Auth**
+| Method | Path | Notes |
+| --- | --- | --- |
+| POST | `/auth/register` | name, email, password. Sets the cookie. |
+| POST | `/auth/login` | email, password. Sets the cookie. Rate limited. |
+| POST | `/auth/logout` | Clears the cookie. |
+| GET | `/auth/me` | Current user, addresses and summary. |
+| POST | `/auth/forgot-password` | Emails a reset link when SMTP is configured. |
+| POST | `/auth/reset-password` | token, password. |
+| PATCH | `/auth/profile` | name, phone. |
+| PATCH | `/auth/password` | currentPassword, newPassword. |
+| POST/PATCH/DELETE | `/auth/addresses[/:addressId]` | Saved addresses. |
+| POST | `/auth/merge-cart` | Merges the guest cart into the account after login. |
+| GET | `/auth/summary` | Counts for the account dashboard. |
+
+**Catalogue**
+| Method | Path | Notes |
+| --- | --- | --- |
+| GET | `/products` | `q, category, brand, gender, color, size, rating, minPrice, maxPrice, onSale, inStock, sort, page, limit` |
+| GET | `/products/:id` | Accepts an id or a slug. |
+| GET | `/products/:id/related` | Same category, excluding itself. |
+| GET | `/facets` | Colours, sizes and price range for the filter panel. |
+| GET | `/search/suggestions` | Live search dropdown. |
+| GET | `/categories`, `/brands`, `/promotions` | Public catalogue metadata. |
+| POST | `/newsletter`, `/contact` | Validated, rate limited. |
+
+**Cart and orders**
+| Method | Path | Notes |
+| --- | --- | --- |
+| GET/POST | `/cart` | Read the cart, add a line (product, colour, size, qty). |
+| PUT/DELETE | `/cart/:itemId` | Change quantity, remove a line. |
+| DELETE | `/cart` | Empty the cart. |
+| POST | `/coupons/validate` | Server-side discount calculation. |
+| POST | `/orders` | Places an order: recomputes prices, reserves stock atomically, saves, clears the cart. COD, or card when Stripe is configured. |
+| GET | `/orders/my-orders` | The signed-in customer's orders, including guest orders placed with the same email. |
+| GET | `/orders/:id` | One order, owner or admin only. |
+| PUT | `/orders/:id/cancel` | Cancels while the order is still cancellable and returns stock. |
+| GET | `/orders/track?orderNumber=&email=` | Public tracking by order number and email. |
+
+**Wishlist and reviews**
+| Method | Path | Notes |
+| --- | --- | --- |
+| GET/POST | `/wishlist` | List, add. |
+| DELETE | `/wishlist/:productId` | Remove. |
+| GET | `/reviews/:productId` | Approved reviews, paginated. |
+| POST | `/reviews/:productId` | Signed in only; one review per product per account; recalculates the product rating. |
+| GET | `/reviews/mine/list` | The customer's own reviews. |
+
+**Admin** (all require an admin account; a customer gets 403, an anonymous caller 401)
+| Method | Path |
+| --- | --- |
+| GET | `/admin/dashboard` - revenue, orders, products, customers, pending, low stock, recent orders, best sellers |
+| GET | `/admin/analytics?days=` - revenue by day, by category, top products, status mix |
+| GET/PUT | `/admin/orders`, `/admin/orders/:id` - search, filter, status updates with history |
+| GET/POST/PUT/DELETE | `/admin/products[/:id]` |
+| GET/POST/PUT | `/admin/categories[/:id]`, `/admin/brands[/:id]` |
+| GET/PUT | `/admin/customers`, `/admin/customers/:id/role` |
+| GET/PUT | `/admin/reviews`, `/admin/reviews/:id` - moderation |
+| GET/POST/PUT/DELETE | `/admin/coupons[/:id]` |
+| GET/POST/PUT | `/admin/promotions[/:id]` |
+| GET/PUT | `/admin/inventory`, `/admin/inventory/stock` |
+| GET | `/admin/messages`, `/admin/settings` |
+| POST | `/admin/uploads/sign` - signs a direct Cloudinary upload; answers 503 with the missing variable names when unconfigured |
+
+**Health**
+| Method | Path | Notes |
+| --- | --- | --- |
+| GET | `/health` | `{ status, db, time }`. Reports `db: not_configured` rather than crashing when `MONGODB_URI` is missing. |
 
 ## Tests
 
