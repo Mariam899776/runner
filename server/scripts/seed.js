@@ -87,7 +87,6 @@ export async function run({ disconnect = true, adminPassword = process.env.ADMIN
   for (const p of CATALOGUE) {
     const s = slugFor(p.name);
     const exists = await Product.findOne({ slug: s });
-    if (exists) continue;
 
     const brand = ['Running Shoes', 'Basketball', 'Trail'].includes(p.category)
       ? brandDocs['RUNNER Pro']
@@ -106,7 +105,7 @@ export async function run({ disconnect = true, adminPassword = process.env.ADMIN
       });
     });
 
-    await Product.create({
+    const fields = {
       name: p.name,
       slug: s,
       sku: `RN-${s.slice(0, 10).toUpperCase()}`,
@@ -129,10 +128,14 @@ export async function run({ disconnect = true, adminPassword = process.env.ADMIN
       soldCount: 10 + (p.numReviews || 0),
       rating: p.rating || 0,
       numReviews: p.numReviews || 0,
-    });
+    };
+    await Product.findOneAndUpdate({ slug: s }, { $set: fields }, { upsert: true, new: true, setDefaultsOnInsert: true });
     created += 1;
   }
-  console.log(`Products created: ${created}`);
+  // Anything that is no longer in the catalogue (or has no photo behind it) goes.
+  const keep = CATALOGUE.map((p) => slugFor(p.name));
+  const pruned = await Product.deleteMany({ slug: { $nin: keep } });
+  console.log(`Products upserted: ${created}, removed: ${pruned.deletedCount || 0}`);
 
   await Coupon.findOneAndUpdate(
     { code: 'MOVE10' },
