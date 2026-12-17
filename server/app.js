@@ -38,8 +38,10 @@ const isFirstParty = (origin) => {
 
 app.use(cors({
   origin(origin, callback) {
+    // Refuse by omitting the CORS headers (the browser then blocks the read);
+    // throwing here would turn a cross-origin probe into a 500.
     if (!origin || isFirstParty(origin)) return callback(null, true);
-    return callback(new Error('Not allowed by CORS'));
+    return callback(null, false);
   },
   credentials: true,
 }));

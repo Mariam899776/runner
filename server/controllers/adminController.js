@@ -5,6 +5,8 @@ import Product from '../models/Product.js';
 import Category from '../models/Category.js';
 import Brand from '../models/Brand.js';
 import Order from '../models/Order.js';
+import Wishlist from '../models/Wishlist.js';
+import Cart from '../models/Cart.js';
 import User from '../models/User.js';
 import Review from '../models/Review.js';
 import Coupon from '../models/Coupon.js';
@@ -143,6 +145,34 @@ export const listCustomers = asyncHandler(async (req, res) => {
       spent: byUser.get(String(c._id))?.total || 0,
     })),
   });
+});
+
+/**
+ * Removes a customer account (audit and spam cleanup).
+ * Refuses to touch admins or the caller, and keeps the order history by detaching it:
+ * the orders stay for accounting, with the personal details replaced.
+ */
+export const deleteCustomer = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (String(req.user._id) === String(id)) throw new ApiError(400, 'You cannot delete your own account here.');
+  const user = await User.findById(id);
+  if (!user) throw new ApiError(404, 'That customer does not exist.');
+  if (user.role === 'admin') throw new ApiError(400, 'Admin accounts cannot be deleted from the store.');
+
+  const orders = await Order.find({ user: user._id }).select('_id');
+  if (orders.length) {
+    await Order.updateMany(
+      { user: user._id },
+      { $set: { user: null, 'customer.name': 'Deleted customer', 'customer.email': `deleted+${user._id}@invalid`, 'customer.phone': '' } }
+    );
+  }
+  await Promise.all([
+    Cart.deleteMany({ user: user._id }).catch(() => {}),
+    Wishlist.deleteMany({ user: user._id }).catch(() => {}),
+    Review.deleteMany({ user: user._id }).catch(() => {}),
+  ]);
+  await user.deleteOne();
+  return ok(res, { deleted: true, ordersKept: orders.length });
 });
 
 export const setCustomerRole = asyncHandler(async (req, res) => {

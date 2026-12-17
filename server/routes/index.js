@@ -120,6 +120,7 @@ adminRouter.post('/brands', validate(admin.brandSchema), admin.createBrand);
 adminRouter.put('/brands/:id', validate(admin.brandSchema.partial()), admin.updateBrand);
 
 adminRouter.get('/customers', admin.listCustomers);
+adminRouter.delete('/customers/:id', admin.deleteCustomer);
 adminRouter.put('/customers/:id/role', validate(z.object({ role: z.enum(['customer', 'admin']) })), admin.setCustomerRole);
 
 adminRouter.get('/reviews', admin.listReviewsAdmin);
