@@ -35,5 +35,8 @@ export function errorHandler(err, req, res, next) {
   }
 
   console.error('[api] unhandled error:', err?.message);
-  return res.status(500).json({ success: false, message: 'Something went wrong on our side.' });
+  // Signed-in admins get the real message so a production fault is diagnosable;
+  // everyone else gets the plain apology.
+  const detail = req.user?.role === 'admin' ? { detail: err?.message } : {};
+  return res.status(500).json({ success: false, message: 'Something went wrong on our side.', ...detail });
 }
