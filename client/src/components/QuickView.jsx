@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ShoppingBag, X } from 'lucide-react';
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { money } from '../services/api.js';
 import { useCart } from '../context/CartContext.jsx';
@@ -34,7 +35,9 @@ export default function QuickView({ product, open, onClose }) {
     }
   };
 
-  return (
+  // Portalled to the body: the card carries a transform for its tilt effect, and a
+  // transformed ancestor would otherwise trap the fixed overlay inside the card.
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -104,6 +107,7 @@ export default function QuickView({ product, open, onClose }) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
