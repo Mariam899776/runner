@@ -112,6 +112,13 @@ export const listOrders = asyncHandler(async (req, res) => {
   return page(res, orders, { total, page: Number(pageNum), pages: Math.max(1, Math.ceil(total / take)) });
 });
 
+/** Removes an order record (test and duplicate cleanup). Admin only. */
+export const deleteOrder = asyncHandler(async (req, res) => {
+  const order = await Order.findByIdAndDelete(req.params.id);
+  if (!order) throw new ApiError(404, 'That order does not exist.');
+  return ok(res, { deleted: true });
+});
+
 export const updateOrder = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);
   if (!order) throw notFound('Order not found.');

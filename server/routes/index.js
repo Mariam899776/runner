@@ -105,6 +105,7 @@ adminRouter.get('/orders', validate(z.object({
   limit: z.coerce.number().int().min(1).max(100).optional(),
 }), 'query'), admin.listOrders);
 adminRouter.put('/orders/:id', validate(admin.orderUpdateSchema), admin.updateOrder);
+adminRouter.delete('/orders/:id', admin.deleteOrder);
 
 adminRouter.get('/products', admin.listAdminProducts);
 adminRouter.post('/products', validate(admin.productSchema), admin.createProduct);
