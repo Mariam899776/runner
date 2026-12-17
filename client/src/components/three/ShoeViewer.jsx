@@ -1,27 +1,43 @@
 import { ContactShadows, Float, PresentationControls } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
-import { Suspense, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import ShoeModel from './ShoeModel.jsx';
 
 /**
- * The interactive 3D showroom: drag to rotate, scroll/pinch to zoom, floats when idle.
- * Pauses off-screen (frameloop="demand" style is per-frame here, but the canvas is lazy).
+ * The interactive 3D showroom: drag to rotate, pinch or scroll to zoom, floats when idle.
+ * Lighting is set so a light upper and the orange accents separate from the dark page,
+ * with a contact shadow grounding the shoe.
  */
-export default function ShoeViewer({ accent = '#FF5A1F', body = '#141414', className = '', height = 420, hint = true }) {
+export default function ShoeViewer({ accent = '#FF5A1F', body = '#F1ECE2', className = '', height = 420, hint = true }) {
   const [ready, setReady] = useState(false);
+  const [boxHeight, setBoxHeight] = useState(height);
+
+  useEffect(() => {
+    const fit = () => {
+      const w = typeof window === 'undefined' ? 1024 : window.innerWidth;
+      setBoxHeight(w < 640 ? Math.round(height * 0.72) : height);
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [height]);
 
   return (
-    <div className={`relative ${className}`} style={{ height }}>
+    <div className={`relative ${className}`} style={{ height: boxHeight }}>
       <Canvas
         dpr={[1, 1.8]}
-        camera={{ position: [2.1, 1.0, 2.3], fov: 38 }}
+        camera={{ position: [2.6, 1.5, 2.9], fov: 34 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         onCreated={() => setReady(true)}
       >
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[3, 5, 2]} intensity={2.2} color="#fff4e8" />
-        <directionalLight position={[-4, 2, -3]} intensity={0.9} color={accent} />
-        <spotLight position={[0, 6, 0]} angle={0.6} penumbra={1} intensity={1.4} />
+        <ambientLight intensity={0.75} />
+        {/* key light */}
+        <directionalLight position={[4, 6, 3]} intensity={3.1} color="#fff6ec" />
+        {/* cool fill from the left */}
+        <directionalLight position={[-4, 2, 2.5]} intensity={1.1} color="#cddcff" />
+        {/* rim light in the brand accent, from behind */}
+        <spotLight position={[-3, 4.5, -4]} angle={0.8} penumbra={1} intensity={3.4} color={accent} />
+        <pointLight position={[0, -1, 3]} intensity={0.6} color="#ffffff" />
 
         <Suspense fallback={null}>
           <PresentationControls
@@ -29,17 +45,17 @@ export default function ShoeViewer({ accent = '#FF5A1F', body = '#141414', class
             snap
             speed={1.2}
             zoom={0.9}
-            polar={[-0.35, 0.35]}
-            azimuth={[-0.9, 0.9]}
+            polar={[-0.4, 0.4]}
+            azimuth={[-1.1, 1.1]}
             config={{ mass: 2, tension: 320 }}
           >
-            <Float speed={1.4} rotationIntensity={0.25} floatIntensity={0.4}>
-              <group position={[0, -0.1, 0]}>
+            <Float speed={1.3} rotationIntensity={0.22} floatIntensity={0.35}>
+              <group position={[0, -0.62, 0]} scale={1.05} rotation={[0, -0.55, 0]}>
                 <ShoeModel accent={accent} body={body} />
               </group>
             </Float>
           </PresentationControls>
-          <ContactShadows position={[0, -0.16, 0]} opacity={0.55} scale={4.2} blur={2.6} far={1.6} color="#000000" />
+          <ContactShadows position={[0, -0.78, 0]} opacity={0.7} scale={5} blur={2.4} far={1.8} color="#000000" />
         </Suspense>
       </Canvas>
 

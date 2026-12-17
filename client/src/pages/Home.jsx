@@ -17,9 +17,9 @@ import { useLanguage } from '../context/LanguageContext.jsx';
 const ShoeViewer = lazy(() => import('../components/three/ShoeViewer.jsx'));
 
 const COLORWAYS = [
-  { name: 'Ember', hex: '#FF5A1F', body: '#141414' },
-  { name: 'Onyx', hex: '#9a9a9a', body: '#0c0c0c' },
-  { name: 'Chalk', hex: '#E9E5DF', body: '#1d1d1d' },
+  { name: 'Ember', hex: '#FF5A1F', body: '#F1ECE2' },
+  { name: 'Onyx', hex: '#C9C4BA', body: '#3A3A3C' },
+  { name: 'Chalk', hex: '#FF5A1F', body: '#E9E5DF' },
 ];
 
 export default function Home() {
