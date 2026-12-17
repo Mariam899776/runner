@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Single accent token: change these three lines to switch the brand colour. */
+  --accent: #ff5a1f;
+  --accent-soft: #ffb094;
+  --accent-deep: #c93f0f;
+
+  --bg: #0b0b0b;
+  --panel: #171717;
+  --line: rgba(255, 255, 255, 0.09);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    @apply bg-ink-950 text-white font-sans antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tightest; }
+  ::selection { background: var(--accent); color: #0b0b0b; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0b0b0b; }
+  ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 8px; border: 2px solid #0b0b0b; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent-deep); }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold uppercase tracking-wider transition-transform duration-300 ease-swift;
+  }
+  .btn-primary { @apply btn bg-accent text-ink-950 hover:-translate-y-0.5; }
+  .btn-ghost { @apply btn border border-white/20 text-white hover:border-accent hover:text-accent; }
+  .card-surface { @apply rounded-2xl border border-white/10 bg-ink-800; }
+  .field-label { @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60; }
+  .field-input {
+    @apply w-full rounded-xl border border-white/10 bg-ink-800 px-4 py-3 text-sm text-white placeholder-white/30 transition-colors focus:border-accent focus:outline-none;
+  }
+  .eyebrow { @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent; }
+  .skeleton { @apply animate-shimmer rounded-xl bg-ink-800; background-image: linear-gradient(90deg, #171717 25%, #232323 37%, #171717 63%); background-size: 400% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
