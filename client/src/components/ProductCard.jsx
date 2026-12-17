@@ -43,7 +43,9 @@ export default function ProductCard({ product, index = 0, onQuickAdd }) {
             <img
               src={image}
               alt={`${product.name} in ${product.colors?.[0]?.name || 'the main colourway'}`}
-              loading="lazy"
+              loading={index < 4 ? 'eager' : 'lazy'}
+              fetchPriority={index < 4 ? 'high' : 'auto'}
+              decoding="async"
               className="h-full w-full object-cover transition-transform duration-700 ease-swift group-hover:scale-105"
             />
           ) : (

@@ -92,7 +92,7 @@ export async function run({ disconnect = true, adminPassword = process.env.ADMIN
       ? brandDocs['RUNNER Pro']
       : (p.category === 'Sneakers' ? brandDocs['RUNNER Studio'] : brandDocs['RUNNER']);
     const sizes = sizesFor(p.gender);
-    const images = p.colors.map((_, i) => `/images/products/${s}-${i}.png`);
+    const images = p.colors.map((_, i) => `/images/products/${s}-${i}.jpg`);
     const variants = [];
     p.colors.forEach((color, ci) => {
       sizes.forEach((size, si) => {
