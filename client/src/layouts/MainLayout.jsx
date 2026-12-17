@@ -16,8 +16,8 @@ export default function MainLayout() {
     <div className="flex min-h-screen flex-col">
       <ScrollProgress />
       <Navbar />
-      <DbNotice />
       <main className="flex-1 pt-16 md:pt-20">
+        <DbNotice />
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname + location.search}
