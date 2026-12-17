@@ -80,7 +80,7 @@ export default function Shop() {
           className={`rounded-full border px-4 py-2 text-xs uppercase tracking-wider ${!activeCategory ? 'border-accent bg-accent text-ink-950' : 'border-white/15 text-white/70 hover:border-white/40'}`}>
           All
         </button>
-        {categories.map((c) => (
+        {categories.filter((c) => (c.productCount ?? 1) > 0).map((c) => (
           <button key={c._id} type="button" onClick={() => setFilter('category', c.slug)} aria-pressed={activeCategory === c.slug}
             className={`rounded-full border px-4 py-2 text-xs uppercase tracking-wider ${activeCategory === c.slug ? 'border-accent bg-accent text-ink-950' : 'border-white/15 text-white/70 hover:border-white/40'}`}>
             {c.name} <span className="opacity-50">({c.productCount})</span>
