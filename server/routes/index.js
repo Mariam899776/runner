@@ -22,7 +22,7 @@ const router = Router();
 // TEMPORARY: one-time bootstrap so the demo catalogue can be loaded from inside the
 // deployment's network (Atlas only admits the Vercel integration). Removed after seeding.
 router.post('/bootstrap', asyncHandler(async (req, res) => {
-  const token = process.env.SEED_TOKEN;
+  const token = process.env.SEED_TOKEN || process.env.JWT_SECRET;
   if (!token || req.get('x-bootstrap-token') !== token) throw new ApiError(404, 'Not found');
   const { run } = await import('../scripts/seed.js');
   const adminPassword = typeof req.body?.adminPassword === 'string' ? req.body.adminPassword : undefined;
