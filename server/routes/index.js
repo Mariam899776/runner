@@ -2,9 +2,6 @@ import { Router } from 'express';
 import { z } from 'zod';
 import validate from '../utils/validate.js';
 import { requireAdmin, requireAuth } from '../middleware/auth.js';
-import asyncHandler from '../utils/asyncHandler.js';
-import { ApiError } from '../utils/ApiError.js';
-import { ok } from '../utils/respond.js';
 import { authLimiter, checkoutLimiter, contactLimiter, writeLimiter } from '../middleware/rateLimits.js';
 
 import * as auth from '../controllers/authController.js';
@@ -19,17 +16,6 @@ import * as admin from '../controllers/adminController.js';
 const router = Router();
 
 /* ------------------------------ public ------------------------------ */
-// TEMPORARY: one-time bootstrap so the demo catalogue can be loaded from inside the
-// deployment's network (Atlas only admits the Vercel integration). Removed after seeding.
-router.post('/bootstrap', asyncHandler(async (req, res) => {
-  const token = process.env.SEED_TOKEN || process.env.JWT_SECRET;
-  if (!token || req.get('x-bootstrap-token') !== token) throw new ApiError(404, 'Not found');
-  const { run } = await import('../scripts/seed.js');
-  const adminPassword = typeof req.body?.adminPassword === 'string' ? req.body.adminPassword : undefined;
-  await run({ disconnect: false, adminPassword });
-  return ok(res, { seeded: true });
-}));
-
 router.get('/health', site.health);
 
 const productQuery = z.object({
