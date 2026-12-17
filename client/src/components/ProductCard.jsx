@@ -50,14 +50,6 @@ export default function ProductCard({ product, index = 0, onQuickAdd }) {
             <div className="grid h-full place-items-center text-xs uppercase tracking-widest text-white/30">No image</div>
           )}
 
-          <button
-            type="button"
-            onClick={(e) => { e.preventDefault(); setQuick(true); }}
-            className="absolute inset-x-3 bottom-3 flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-ink-950/70 py-2 text-[11px] uppercase tracking-[0.16em] text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100"
-          >
-            <Eye width={14} height={14} /> Quick view
-          </button>
-
           {product.discountPercent > 0 && (
             <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-ink-950">
               -{product.discountPercent}%
@@ -75,6 +67,14 @@ export default function ProductCard({ product, index = 0, onQuickAdd }) {
           )}
         </div>
       </Link>
+
+      <button
+        type="button"
+        onClick={() => setQuick(true)}
+        className="absolute inset-x-3 top-[38%] z-10 flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-ink-950/80 py-2 text-[11px] uppercase tracking-[0.16em] text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 focus:opacity-100"
+      >
+        <Eye width={14} height={14} /> Quick view
+      </button>
 
       <button
         type="button"
