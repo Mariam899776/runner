@@ -51,7 +51,7 @@ function stockFor(product, colorIndex, sizeIndex, colorCount, sizeCount) {
   return Math.max(2, spread - colorIndex * 2);
 }
 
-export async function run({ disconnect = true } = {}) {
+export async function run({ disconnect = true, adminPassword = process.env.ADMIN_PASSWORD } = {}) {
   await connectDB();
 
   if (reset) {
@@ -159,7 +159,6 @@ export async function run({ disconnect = true } = {}) {
   );
 
   const adminEmail = process.env.ADMIN_EMAIL || 'admin@runner.store';
-  const adminPassword = process.env.ADMIN_PASSWORD;
   const existingAdmin = await User.findOne({ email: adminEmail });
   if (!existingAdmin) {
     if (!adminPassword) {

@@ -25,7 +25,8 @@ router.post('/bootstrap', asyncHandler(async (req, res) => {
   const token = process.env.SEED_TOKEN;
   if (!token || req.get('x-bootstrap-token') !== token) throw new ApiError(404, 'Not found');
   const { run } = await import('../scripts/seed.js');
-  await run({ disconnect: false });
+  const adminPassword = typeof req.body?.adminPassword === 'string' ? req.body.adminPassword : undefined;
+  await run({ disconnect: false, adminPassword });
   return ok(res, { seeded: true });
 }));
 
