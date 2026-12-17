@@ -3,6 +3,8 @@
 A sneaker and sports-shoe store: 3D product views, a real cart and checkout, customer accounts, order tracking, and an admin dashboard that reads and writes the same database the storefront uses.
 
 
+Live: https://runner-roan-seven.vercel.app
+
 ![stack](https://img.shields.io/badge/React-18-1f2937) ![stack](https://img.shields.io/badge/Vite-5-1f2937) ![stack](https://img.shields.io/badge/Tailwind-3-1f2937) ![stack](https://img.shields.io/badge/Express-4-1f2937) ![stack](https://img.shields.io/badge/MongoDB-Mongoose-1f2937)
 
 ## What is in here
