@@ -3,7 +3,8 @@
  *   node scripts/seed.js            (adds anything missing, never duplicates)
  *   node scripts/seed.js --reset    (drops the store collections first)
  */
-import 'dotenv/config';
+// Load .env when dotenv is installed (local runs); the platform supplies env in production.
+await import('dotenv/config').catch(() => {});
 import mongoose from 'mongoose';
 import { connectDB } from '../config/db.js';
 import User from '../models/User.js';
