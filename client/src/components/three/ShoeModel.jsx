@@ -74,10 +74,10 @@ export default function ShoeModel({ accent = '#FF5A1F', body = '#F1ECE2' }) {
 
     // The accent stripe: a wedge that runs from the midfoot to the toe on each side.
     const stripe = new THREE.Shape();
-    stripe.moveTo(-0.34, 0.42);
-    stripe.bezierCurveTo(-0.1, 0.3, 0.3, 0.24, 0.72, 0.27);
-    stripe.lineTo(0.7, 0.15);
-    stripe.bezierCurveTo(0.3, 0.13, -0.06, 0.19, -0.3, 0.3);
+    stripe.moveTo(-0.42, 0.46);
+    stripe.bezierCurveTo(-0.1, 0.32, 0.32, 0.25, 0.8, 0.3);
+    stripe.lineTo(0.78, 0.14);
+    stripe.bezierCurveTo(0.32, 0.1, -0.1, 0.17, -0.36, 0.3);
     stripe.closePath();
 
     return {
@@ -135,11 +135,17 @@ export default function ShoeModel({ accent = '#FF5A1F', body = '#F1ECE2' }) {
         </mesh>
 
         {/* accent stripes on both sides */}
-        {[0.238, -0.238].map((z, i) => (
+        {[0.288, -0.288].map((z, i) => (
           <mesh key={z} geometry={geo.stripe} position={[0, 0, z]} rotation={[0, i === 0 ? 0 : Math.PI, 0]}>
             <meshStandardMaterial color={accent} roughness={0.32} metalness={0.15} />
           </mesh>
         ))}
+
+        {/* ankle opening */}
+        <mesh position={[-0.5, 0.79, 0]} rotation={[-Math.PI / 2 + 0.18, 0, 0.08]} scale={[1.9, 1, 1]}>
+          <circleGeometry args={[0.115, 32]} />
+          <meshStandardMaterial color="#0e0e0e" roughness={0.95} side={THREE.DoubleSide} />
+        </mesh>
 
         {/* padded collar rim */}
         <mesh position={[-0.62, 0.78, 0]} rotation={[Math.PI / 2, 0, 0.12]} scale={[1.55, 1, 0.95]}>

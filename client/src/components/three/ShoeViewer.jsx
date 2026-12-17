@@ -26,11 +26,11 @@ export default function ShoeViewer({ accent = '#FF5A1F', body = '#F1ECE2', class
     <div className={`relative ${className}`} style={{ height: boxHeight }}>
       <Canvas
         dpr={[1, 1.8]}
-        camera={{ position: [0.5, 1.15, 3.15], fov: 32 }}
+        camera={{ position: [0.35, 1.05, 3.1], fov: 31 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         onCreated={() => setReady(true)}
       >
-        <ambientLight intensity={0.75} />
+        <ambientLight intensity={0.85} />
         {/* key light */}
         <directionalLight position={[4, 6, 3]} intensity={3.1} color="#fff6ec" />
         {/* cool fill from the left */}
@@ -49,8 +49,8 @@ export default function ShoeViewer({ accent = '#FF5A1F', body = '#F1ECE2', class
             azimuth={[-1.1, 1.1]}
             config={{ mass: 2, tension: 320 }}
           >
-            <Float speed={1.3} rotationIntensity={0.22} floatIntensity={0.35}>
-              <group position={[0, -0.42, 0]} scale={1.0} rotation={[0, -0.42, 0]}>
+            <Float speed={1.1} rotationIntensity={0.08} floatIntensity={0.22}>
+              <group position={[0, -0.42, 0]} scale={1.0} rotation={[0, -0.5, 0]}>
                 <ShoeModel accent={accent} body={body} />
               </group>
             </Float>
