@@ -3,7 +3,7 @@ import { z } from 'zod';
 import validate from '../utils/validate.js';
 import { requireAdmin, requireAuth } from '../middleware/auth.js';
 import asyncHandler from '../utils/asyncHandler.js';
-import ApiError from '../utils/ApiError.js';
+import { ApiError } from '../utils/ApiError.js';
 import { ok } from '../utils/respond.js';
 import { authLimiter, checkoutLimiter, contactLimiter, writeLimiter } from '../middleware/rateLimits.js';
 
