@@ -124,14 +124,14 @@ Demo coupons: `MOVE10` (10% off), `RUNFREE` (free shipping over $120).
 
 ## 3D models — what is honest here
 
-The product viewer is real Three.js geometry rendered by React Three Fiber: a shoe built from actual meshes, with materials, contact shadows and drag-to-rotate. It is not a photograph of a licensed model, and it is not a flat CSS drawing pretending to be 3D. Each product carries a `model3d.url` field: point it at a licensed `.glb` and the viewer loads that file instead of the procedural shoe. The product photos in `client/public/images/products/` are generated illustrations, not photographs of real shoes.
+The product viewer is real Three.js geometry rendered by React Three Fiber: a shoe built from actual meshes, with materials, contact shadows and drag-to-rotate. It is not a photograph of a licensed model, and it is not a flat CSS drawing pretending to be 3D. Each product carries a `model3d.url` field: point it at a licensed `.glb` and the viewer loads that file instead of the procedural shoe. The product photos in `client/public/images/products/` are openly licensed photographs of other makers' shoes, credited in `IMAGE-CREDITS.md`.
 
 ## Known limitations
 
 These are the honest gaps in this build, written down rather than papered over:
 
 - **Card payments, image uploads and email are coded but switched off.** They need `STRIPE_SECRET_KEY`, `CLOUDINARY_*` and `SMTP_*` in the environment. Until then checkout offers cash on delivery only, product images are set by URL, and order emails are logged instead of sent. The admin Settings screen reads these states from the server.
-- **Product images are generated illustrations**, one per colourway, not photographs. No consistent set of openly licensed studio sneaker photography was available at a quality worth shipping; the files are served from this repo so nothing can rot.
+- **Product images are real photographs**, one per colourway, taken from Wikimedia Commons under CC0, CC BY or CC BY-SA licences, cropped and served from this repository. Photographer, licence and source for every file are listed in `IMAGE-CREDITS.md`. They are stock product shots, not photography of a RUNNER-made shoe.
 - **The 3D shoe is procedural geometry**, not a licensed scan. Each product has a `model3d.url` slot that loads a licensed `.glb` in its place.
 - **The optional light theme is not built.** The store is dark only.
 - **Arabic covers the interface** (navigation, buttons, common labels) with RTL layout, not every page's long-form copy.
