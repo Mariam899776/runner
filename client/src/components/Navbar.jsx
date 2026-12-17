@@ -14,7 +14,7 @@ const LINKS = [
   { to: '/women', key: 'nav.women' },
   { to: '/kids', key: 'nav.kids' },
   { to: '/shop?sort=newest', key: 'nav.new' },
-  { to: '/about', key: 'nav.collections' },
+  { to: '/collections', key: 'nav.collections' },
 ];
 
 export default function Navbar() {

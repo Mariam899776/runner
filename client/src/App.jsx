@@ -26,6 +26,7 @@ import Orders from './pages/Orders.jsx';
 import OrderDetail from './pages/OrderDetail.jsx';
 import Track from './pages/Track.jsx';
 import About from './pages/About.jsx';
+import Collections from './pages/Collections.jsx';
 import Contact from './pages/Contact.jsx';
 import FAQ from './pages/FAQ.jsx';
 import ShippingReturns from './pages/ShippingReturns.jsx';
@@ -78,6 +79,7 @@ export default function App() {
                   <Route path="/account/orders" element={<ProtectedRoute><Orders /></ProtectedRoute>} />
                   <Route path="/account/orders/:id" element={<ProtectedRoute><OrderDetail /></ProtectedRoute>} />
                   <Route path="/track" element={<Track />} />
+                  <Route path="/collections" element={<Collections />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/faq" element={<FAQ />} />
