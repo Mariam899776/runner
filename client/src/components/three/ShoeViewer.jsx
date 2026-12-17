@@ -26,7 +26,7 @@ export default function ShoeViewer({ accent = '#FF5A1F', body = '#F1ECE2', class
     <div className={`relative ${className}`} style={{ height: boxHeight }}>
       <Canvas
         dpr={[1, 1.8]}
-        camera={{ position: [2.6, 1.5, 2.9], fov: 34 }}
+        camera={{ position: [0.5, 1.15, 3.15], fov: 32 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         onCreated={() => setReady(true)}
       >
@@ -50,12 +50,12 @@ export default function ShoeViewer({ accent = '#FF5A1F', body = '#F1ECE2', class
             config={{ mass: 2, tension: 320 }}
           >
             <Float speed={1.3} rotationIntensity={0.22} floatIntensity={0.35}>
-              <group position={[0, -0.62, 0]} scale={1.05} rotation={[0, -0.55, 0]}>
+              <group position={[0, -0.42, 0]} scale={1.0} rotation={[0, -0.42, 0]}>
                 <ShoeModel accent={accent} body={body} />
               </group>
             </Float>
           </PresentationControls>
-          <ContactShadows position={[0, -0.78, 0]} opacity={0.7} scale={5} blur={2.4} far={1.8} color="#000000" />
+          <ContactShadows position={[0, -0.55, 0]} opacity={0.72} scale={4.6} blur={2.3} far={1.6} color="#000000" />
         </Suspense>
       </Canvas>
 
