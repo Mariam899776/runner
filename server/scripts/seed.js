@@ -18,6 +18,7 @@ import Subscriber from '../models/Subscriber.js';
 import Message from '../models/Message.js';
 import Cart from '../models/Cart.js';
 import Wishlist from '../models/Wishlist.js';
+import { CATALOGUE, slugFor } from './catalogue.js';
 
 const reset = process.argv.includes('--reset');
 
@@ -35,64 +36,22 @@ const CATEGORIES = [
   { name: 'Trail', kind: 'sport', order: 5, description: 'Grip for the rough stuff.' },
 ];
 
-const SIZES = ['38', '39', '40', '41', '42', '43', '44', '45'];
+const ADULT_SIZES = ['38', '39', '40', '41', '42', '43', '44', '45'];
+const KID_SIZES = ['28', '29', '30', '31', '32', '33', '34', '35'];
 
-const P = (name, category, gender, price, discountPrice, colors, specs, tags) => ({
-  name, category, gender, price, discountPrice, colors, specs, tags,
-});
+const sizesFor = (gender) => (gender === 'kids' ? KID_SIZES : ADULT_SIZES);
 
-const PRODUCTS = [
-  P('Velocity 01', 'Running Shoes', 'men', 18900, 14900,
-    [{ name: 'Ember', hex: '#FF5A1F' }, { name: 'Onyx', hex: '#0B0B0B' }],
-    { upper: 'Engineered mesh', sole: 'Carbon plate foam', weight: '238 g', drop: '8 mm', cushioning: 'High' },
-    ['running', 'carbon', 'speed']),
-  P('Velocity 01 W', 'Running Shoes', 'women', 18900, null,
-    [{ name: 'Ember', hex: '#FF5A1F' }, { name: 'Chalk', hex: '#E9E5DF' }],
-    { upper: 'Engineered mesh', sole: 'Carbon plate foam', weight: '212 g', drop: '8 mm', cushioning: 'High' },
-    ['running', 'carbon', 'speed']),
-  P('Apex Trainer', 'Sports Shoes', 'unisex', 15900, 12900,
-    [{ name: 'Onyx', hex: '#0B0B0B' }, { name: 'Ember', hex: '#FF5A1F' }],
-    { upper: 'Ripstop textile', sole: 'Stable EVA', weight: '281 g', drop: '6 mm', cushioning: 'Medium' },
-    ['training', 'gym', 'stability']),
-  P('Nightline Street', 'Sneakers', 'unisex', 13900, null,
-    [{ name: 'Onyx', hex: '#0B0B0B' }, { name: 'Ash', hex: '#6B6B6B' }],
-    { upper: 'Suede and leather', sole: 'Vulcanised rubber', weight: '330 g', drop: '10 mm', cushioning: 'Medium' },
-    ['lifestyle', 'street', 'suede']),
-  P('Ember Court', 'Sports Shoes', 'women', 14500, 11900,
-    [{ name: 'Ember', hex: '#FF5A1F' }, { name: 'Chalk', hex: '#E9E5DF' }],
-    { upper: 'Perforated leather', sole: 'Court rubber', weight: '305 g', drop: '9 mm', cushioning: 'Medium' },
-    ['court', 'tennis', 'lifestyle']),
-  P('Trailbreak GTX', 'Trail', 'men', 21900, 17900,
-    [{ name: 'Moss', hex: '#3B4A3A' }, { name: 'Onyx', hex: '#0B0B0B' }],
-    { upper: 'Waterproof ripstop', sole: 'Lugged rubber', weight: '342 g', drop: '7 mm', cushioning: 'High' },
-    ['trail', 'waterproof', 'grip']),
-  P('Skyhook High', 'Basketball', 'men', 19900, null,
-    [{ name: 'Onyx', hex: '#0B0B0B' }, { name: 'Ember', hex: '#FF5A1F' }],
-    { upper: 'Knit collar, leather heel', sole: 'Air-cushioned rubber', weight: '395 g', drop: '10 mm', cushioning: 'High' },
-    ['basketball', 'high-top', 'support']),
-  P('Junior Sprint', 'Running Shoes', 'kids', 8900, 6900,
-    [{ name: 'Ember', hex: '#FF5A1F' }, { name: 'Sky', hex: '#3FA9F5' }],
-    { upper: 'Breathable mesh', sole: 'Flexible foam', weight: '168 g', drop: '6 mm', cushioning: 'Medium' },
-    ['kids', 'running', 'school']),
-  P('Pace 02', 'Running Shoes', 'unisex', 22900, 18900,
-    [{ name: 'Chalk', hex: '#E9E5DF' }, { name: 'Ember', hex: '#FF5A1F' }],
-    { upper: 'Monofilament mesh', sole: 'Supercritical foam', weight: '221 g', drop: '6 mm', cushioning: 'High' },
-    ['racing', 'marathon', 'light']),
-  P('Studio Slip', 'Sneakers', 'women', 11900, null,
-    [{ name: 'Chalk', hex: '#E9E5DF' }, { name: 'Onyx', hex: '#0B0B0B' }],
-    { upper: 'Knit slip-on', sole: 'EVA', weight: '198 g', drop: '8 mm', cushioning: 'Medium' },
-    ['lifestyle', 'slip-on', 'comfort']),
-  P('Grit Trainer', 'Sports Shoes', 'men', 14900, 11900,
-    [{ name: 'Onyx', hex: '#0B0B0B' }, { name: 'Moss', hex: '#3B4A3A' }],
-    { upper: 'Canvas and suede', sole: 'Flat rubber', weight: '312 g', drop: '8 mm', cushioning: 'Low' },
-    ['training', 'crossfit', 'flat']),
-  P('Aurora Trail W', 'Trail', 'women', 20900, null,
-    [{ name: 'Ember', hex: '#FF5A1F' }, { name: 'Chalk', hex: '#E9E5DF' }],
-    { upper: 'Reinforced mesh', sole: 'Multi-direction lugs', weight: '298 g', drop: '6 mm', cushioning: 'High' },
-    ['trail', 'grip', 'women']),
-];
+// Stock is generated so the shop has healthy sizes, a few thin ones and a
+// low-stock product the admin inventory screen can flag.
+function stockFor(product, colorIndex, sizeIndex, colorCount, sizeCount) {
+  if (product.stock === 'out') return 0;
+  if (product.stock === 'low') return sizeIndex % 2 === 0 ? 1 : 2;
+  const centre = Math.floor(sizeCount / 2);
+  const spread = Math.max(0, 18 - Math.abs(sizeIndex - centre) * 4);
+  return Math.max(2, spread - colorIndex * 2);
+}
 
-async function run() {
+export async function run({ disconnect = true } = {}) {
   await connectDB();
 
   if (reset) {
@@ -124,25 +83,27 @@ async function run() {
   }
 
   let created = 0;
-  for (const p of PRODUCTS) {
-    const s = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  for (const p of CATALOGUE) {
+    const s = slugFor(p.name);
     const exists = await Product.findOne({ slug: s });
     if (exists) continue;
 
-    const brand = p.category === 'Running Shoes' ? brandDocs['RUNNER Pro'] : brandDocs['RUNNER'];
+    const brand = ['Running Shoes', 'Basketball', 'Trail'].includes(p.category)
+      ? brandDocs['RUNNER Pro']
+      : (p.category === 'Sneakers' ? brandDocs['RUNNER Studio'] : brandDocs['RUNNER']);
+    const sizes = sizesFor(p.gender);
+    const images = p.colors.map((_, i) => `/images/products/${s}-${i}.png`);
     const variants = [];
-    for (const color of p.colors) {
-      for (const size of SIZES) {
-        const base = Number(size) - 38;
-        const stock = p.gender === 'kids' ? 0 : Math.max(0, 6 - Math.abs(base - 3) + (base % 2));
+    p.colors.forEach((color, ci) => {
+      sizes.forEach((size, si) => {
         variants.push({
           color: color.name,
           size,
-          stock: p.gender === 'kids' && Number(size) > 40 ? 0 : stock,
+          stock: stockFor(p, ci, si, p.colors.length, sizes.length),
           sku: `${s.slice(0, 12).toUpperCase()}-${color.name.slice(0, 3).toUpperCase()}-${size}`,
         });
-      }
-    }
+      });
+    });
 
     await Product.create({
       name: p.name,
@@ -155,18 +116,18 @@ async function run() {
       gender: p.gender,
       price: p.price,
       discountPrice: p.discountPrice,
-      images: [`/images/products/${s}.png`],
-      model3d: { url: '', poster: `/images/products/${s}.png`, license: '' },
-      colors: p.colors.map((c) => ({ ...c, image: `/images/products/${s}.png` })),
-      sizes: SIZES,
+      images,
+      model3d: { url: '', poster: images[0], license: '' },
+      colors: p.colors.map((c, i) => ({ ...c, image: images[i] })),
+      sizes,
       variants,
       specs: p.specs,
       tags: p.tags,
-      featured: created < 4,
-      newArrival: created < 6,
-      soldCount: Math.floor(Math.random() * 40),
-      rating: 0,
-      numReviews: 0,
+      featured: p.featured,
+      newArrival: p.newArrival,
+      soldCount: 10 + (p.numReviews || 0),
+      rating: p.rating || 0,
+      numReviews: p.numReviews || 0,
     });
     created += 1;
   }
@@ -220,11 +181,17 @@ async function run() {
     console.log(`Demo customer created: ${demoEmail} / ${demoPassword}`);
   }
 
-  // A few reviews so ratings are real numbers, not decoration.
-  const someProducts = await Product.find({}).limit(6);
-  for (const product of someProducts) {
-    if (product.numReviews > 0) continue;
-    const demo = await User.findOne({ email: demoEmail });
+  // Reviews across the catalogue so ratings are real numbers, not decoration.
+  const demo = await User.findOne({ email: demoEmail });
+  const reviewable = await Product.find({}).sort({ rating: -1 }).limit(18);
+  const BODIES = [
+    'Comfortable out of the box. Wore them for a 10k with no break-in and no blisters.',
+    'The grip is the best part, wet pavement included. Fit is true to size.',
+    'Light enough to forget about on long runs, still cushioned on the way back.',
+    'Bought them for the gym and ended up wearing them all day. Sole is not too soft.',
+    'Colour is exactly as pictured. Size up half if you have wide feet.',
+  ];
+  for (const [i, product] of reviewable.entries()) {
     if (!demo) break;
     const exists = await Review.findOne({ product: product._id, user: demo._id });
     if (exists) continue;
@@ -232,21 +199,24 @@ async function run() {
       product: product._id,
       user: demo._id,
       name: demo.name,
-      rating: 4 + (product.name.length % 2),
-      title: 'Comfortable out of the box',
-      body: 'Wore them straight from the box for a 10k. No break-in, no blisters, and the grip holds on wet pavement.',
-      verifiedPurchase: false,
+      rating: [5, 4, 5, 4, 3][i % 5],
+      title: ['Great pair', 'Holds up well', 'Worth it', 'Solid everyday shoe', 'Good, with caveats'][i % 5],
+      body: BODIES[i % BODIES.length],
+      verifiedPurchase: i % 2 === 0,
       status: 'approved',
     });
     await Review.recalculate(product._id);
   }
 
   console.log('Seed complete.');
-  await mongoose.disconnect();
+  if (disconnect) await mongoose.disconnect();
 }
 
-run().catch(async (err) => {
-  console.error('Seed failed:', err.message);
-  await mongoose.disconnect();
-  process.exit(1);
-});
+const invokedDirectly = process.argv[1] && process.argv[1].endsWith('seed.js');
+if (invokedDirectly) {
+  run().catch(async (err) => {
+    console.error('Seed failed:', err.message);
+    await mongoose.disconnect();
+    process.exit(1);
+  });
+}
