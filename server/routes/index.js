@@ -143,6 +143,7 @@ adminRouter.put('/inventory/stock', validate(z.object({
 
 adminRouter.get('/messages', admin.listMessages);
 adminRouter.get('/settings', admin.settings);
+adminRouter.post('/uploads/sign', writeLimiter, admin.signUpload);
 
 router.use('/admin', adminRouter);
 

@@ -28,3 +28,4 @@ export const inventory = () => api.get('/admin/inventory');
 export const updateStock = (body) => api.put('/admin/inventory/stock', body);
 export const messages = () => api.get('/admin/messages');
 export const settings = () => api.get('/admin/settings');
+export const signUpload = (folder = 'products') => api.post('/admin/uploads/sign', { folder });

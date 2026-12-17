@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import mongoose from 'mongoose';
 import { withDbRetry } from '../config/db.js';
 import Product from '../models/Product.js';
@@ -12,7 +13,7 @@ import Subscriber from '../models/Subscriber.js';
 import Message from '../models/Message.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { created, ok, page } from '../utils/respond.js';
-import { badRequest, notFound } from '../utils/ApiError.js';
+import { ApiError, badRequest, notFound } from '../utils/ApiError.js';
 import { z } from 'zod';
 import slugify from 'slugify';
 
@@ -333,6 +334,23 @@ export const updateStock = asyncHandler(async (req, res) => {
   variant.stock = Math.max(0, Math.min(100000, Number(stock) || 0));
   await product.save();
   return ok(res, { product });
+});
+
+/**
+ * Signs a direct browser-to-Cloudinary upload so the API secret stays on the
+ * server. Without keys this answers 503 instead of pretending to work.
+ */
+export const signUpload = asyncHandler(async (req, res) => {
+  const cloud = process.env.CLOUDINARY_CLOUD_NAME;
+  const key = process.env.CLOUDINARY_API_KEY;
+  const secret = process.env.CLOUDINARY_API_SECRET;
+  if (!cloud || !key || !secret) {
+    throw new ApiError(503, 'Image uploads need CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET. Product images can still be set by URL.');
+  }
+  const folder = req.body?.folder === 'models' ? 'runner/models' : 'runner/products';
+  const timestamp = Math.round(Date.now() / 1000);
+  const signature = crypto.createHash('sha1').update(`folder=${folder}&timestamp=${timestamp}${secret}`).digest('hex');
+  return ok(res, { cloudName: cloud, apiKey: key, timestamp, folder, signature });
 });
 
 export const settings = asyncHandler(async (req, res) => {

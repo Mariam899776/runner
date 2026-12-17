@@ -42,6 +42,7 @@ export default function AdminProducts() {
       price: Math.round(Number(form.price) * 100),
       discountPrice: form.discountPrice ? Math.round(Number(form.discountPrice) * 100) : null,
       images: form.images.split(',').map((s) => s.trim()).filter(Boolean),
+      model3d: { url: (form.modelUrl || '').trim() },
       colors: form.colors.split(',').map((pair) => {
         const [name, hex] = pair.split(':');
         return { name: (name || '').trim(), hex: (hex || '#FF5A1F').trim() };
@@ -115,6 +116,15 @@ export default function AdminProducts() {
               <div><label className="field-label">Price (USD)</label><input type="number" step="0.01" required value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} className="field-input" /></div>
               <div><label className="field-label">Discount price (optional)</label><input type="number" step="0.01" value={form.discountPrice || ''} onChange={(e) => setForm({ ...form, discountPrice: e.target.value })} className="field-input" /></div>
               <div><label className="field-label">Colours (Name:#hex, comma separated)</label><input value={form.colors} onChange={(e) => setForm({ ...form, colors: e.target.value })} className="field-input" /></div>
+              <div className="sm:col-span-2">
+                <label className="field-label">Images</label>
+                <input value={form.images} onChange={(e) => setForm({ ...form, images: e.target.value })} placeholder="/images/products/name-0.png, https://…" className="field-input" />
+                <div className="mt-2"><Uploader folder="products" onUploaded={(urls) => setForm((f) => ({ ...f, images: [f.images, ...urls].filter(Boolean).join(', ') }))} /></div>
+              </div>
+              <div className="sm:col-span-2"><label className="field-label">3D model (.glb URL, optional)</label>
+                <input value={form.modelUrl || ''} onChange={(e) => setForm({ ...form, modelUrl: e.target.value })} placeholder="https://…/shoe.glb" className="field-input" />
+                <div className="mt-2"><Uploader folder="models" multiple={false} onUploaded={(urls) => setForm((f) => ({ ...f, modelUrl: urls[0] }))} /></div>
+              </div>
               <div className="sm:col-span-2"><label className="field-label">Sizes (comma separated)</label><input value={form.sizes} onChange={(e) => setForm({ ...form, sizes: e.target.value })} className="field-input" /></div>
               <div className="sm:col-span-2"><label className="field-label">Image URLs (comma separated)</label><input value={form.images} onChange={(e) => setForm({ ...form, images: e.target.value })} className="field-input" placeholder="/images/products/velocity-01.png" /></div>
               <label className="flex items-center gap-2 text-sm text-white/70"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} className="accent-accent" /> Featured</label>
