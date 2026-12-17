@@ -58,7 +58,8 @@ productSchema.virtual('discountPercent').get(function discountPercent() {
 });
 
 productSchema.virtual('totalStock').get(function totalStock() {
-  return this.variants.reduce((sum, v) => sum + v.stock, 0);
+  // Queries that select a subset of fields leave variants out; never throw on that.
+  return (this.variants || []).reduce((sum, v) => sum + v.stock, 0);
 });
 
 productSchema.set('toJSON', { virtuals: true });
