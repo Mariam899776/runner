@@ -12,6 +12,7 @@ import StarRating from '../components/StarRating.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Reveal from '../components/Reveal.jsx';
 import { BlockSkeleton } from '../components/Skeletons.jsx';
+import useSeo, { productJsonLd } from '../hooks/useSeo.js';
 import { addReview } from '../services/catalog.js';
 
 const ShoeViewer = lazy(() => import('../components/three/ShoeViewer.jsx'));
@@ -31,6 +32,13 @@ export default function Product() {
   const [related, setRelated] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [color, setColor] = useState(null);
+  useSeo({
+    title: data ? `${data.name} — ${money(data.discountPrice || data.price)}` : 'Product',
+    description: data?.shortDescription || data?.description?.slice(0, 155),
+    image: data?.images?.[0],
+    path: `/product/${slug}`,
+    jsonLd: data ? productJsonLd(data) : undefined,
+  });
   const [size, setSize] = useState(null);
   const [qty, setQty] = useState(1);
   const [gallery, setGallery] = useState(0);

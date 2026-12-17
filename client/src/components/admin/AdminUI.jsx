@@ -35,13 +35,13 @@ export function Kpi({ label, value, hint }) {
   );
 }
 
-export function StatusPill({ status }) {
+export function StatusPill({ status, label }) {
   const tone = status === 'delivered' || status === 'approved' || status === 'paid'
     ? 'bg-emerald-500/15 text-emerald-400'
     : status === 'cancelled' || status === 'rejected' || status === 'failed'
       ? 'bg-red-500/15 text-red-400'
       : 'bg-accent/15 text-accent';
-  return <span className={`rounded-full px-2.5 py-1 text-[10px] uppercase tracking-wider ${tone}`}>{status}</span>;
+  return <span className={`rounded-full px-2.5 py-1 text-[10px] uppercase tracking-wider ${tone}`}>{label || status}</span>;
 }
 
 export function Empty({ children }) {

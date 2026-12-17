@@ -335,6 +335,29 @@ export const updateStock = asyncHandler(async (req, res) => {
   return ok(res, { product });
 });
 
+export const settings = asyncHandler(async (req, res) => {
+  const [products, orders, customers, coupons, messages, subscribers] = await withDbRetry(() => Promise.all([
+    Product.countDocuments({}),
+    Order.countDocuments({}),
+    User.countDocuments({ role: 'customer' }),
+    Coupon.countDocuments({}),
+    Message.countDocuments({}),
+    Subscriber.countDocuments({}),
+  ]));
+  return ok(res, {
+    storeName: 'RUNNER',
+    currency: 'USD',
+    environment: process.env.VERCEL_ENV || process.env.NODE_ENV || 'development',
+    integrations: {
+      'card payments (Stripe)': { configured: Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_WEBHOOK_SECRET) },
+      'email (SMTP)': { configured: Boolean(process.env.SMTP_HOST && process.env.SMTP_USER) },
+      'image uploads (Cloudinary)': { configured: Boolean(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY) },
+      'database (MongoDB)': { configured: Boolean(process.env.MONGODB_URI) },
+    },
+    counts: { products, orders, customers, coupons, messages, subscribers },
+  });
+});
+
 export const listMessages = asyncHandler(async (req, res) => {
   const [messages, subscribers] = await Promise.all([
     Message.find({}).sort({ createdAt: -1 }).limit(100),

@@ -1,5 +1,7 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useMotionTemplate } from 'framer-motion';
-import { Heart, ShoppingBag } from 'lucide-react';
+import { Eye, Heart, ShoppingBag } from 'lucide-react';
+import { useState } from 'react';
+import QuickView from './QuickView.jsx';
 import { Link } from 'react-router-dom';
 import { money } from '../services/api.js';
 import { useWishlist } from '../context/WishlistContext.jsx';
@@ -7,6 +9,7 @@ import StarRating from './StarRating.jsx';
 
 export default function ProductCard({ product, index = 0, onQuickAdd }) {
   const reduce = useReducedMotion();
+  const [quick, setQuick] = useState(false);
   const { has, toggle } = useWishlist();
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
@@ -46,6 +49,14 @@ export default function ProductCard({ product, index = 0, onQuickAdd }) {
           ) : (
             <div className="grid h-full place-items-center text-xs uppercase tracking-widest text-white/30">No image</div>
           )}
+
+          <button
+            type="button"
+            onClick={(e) => { e.preventDefault(); setQuick(true); }}
+            className="absolute inset-x-3 bottom-3 flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-ink-950/70 py-2 text-[11px] uppercase tracking-[0.16em] text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100"
+          >
+            <Eye width={14} height={14} /> Quick view
+          </button>
 
           {product.discountPercent > 0 && (
             <span className="absolute left-3 top-3 rounded-full bg-accent px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-ink-950">
@@ -99,6 +110,7 @@ export default function ProductCard({ product, index = 0, onQuickAdd }) {
           </button>
         </div>
       </div>
+      <QuickView product={product} open={quick} onClose={() => setQuick(false)} />
     </motion.article>
   );
 }

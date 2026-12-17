@@ -142,6 +142,7 @@ adminRouter.put('/inventory/stock', validate(z.object({
 })), admin.updateStock);
 
 adminRouter.get('/messages', admin.listMessages);
+adminRouter.get('/settings', admin.settings);
 
 router.use('/admin', adminRouter);
 

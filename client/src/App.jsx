@@ -44,6 +44,8 @@ import AdminInventory from './pages/admin/Inventory.jsx';
 import AdminPromotions from './pages/admin/Promotions.jsx';
 import AdminAnalytics from './pages/admin/Analytics.jsx';
 import AdminMessages from './pages/admin/Messages.jsx';
+import AdminBrands from './pages/admin/Brands.jsx';
+import AdminSettings from './pages/admin/Settings.jsx';
 
 export default function App() {
   return (
@@ -97,6 +99,8 @@ export default function App() {
                   <Route path="promotions" element={<AdminPromotions />} />
                   <Route path="analytics" element={<AdminAnalytics />} />
                   <Route path="messages" element={<AdminMessages />} />
+                  <Route path="brands" element={<AdminBrands />} />
+                  <Route path="settings" element={<AdminSettings />} />
                 </Route>
               </Routes>
             </WishlistProvider>

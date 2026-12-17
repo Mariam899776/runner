@@ -1,4 +1,4 @@
-import { BarChart3, Boxes, LayoutDashboard, LogOut, MessageSquare, Package, Percent, ShoppingCart, Star, Tag, Users, Warehouse } from 'lucide-react';
+import { BarChart3, Boxes, LayoutDashboard, LogOut, MessageSquare, Package, Percent, Settings as SettingsIcon, ShoppingCart, Star, Tag, Tags, Users, Warehouse } from 'lucide-react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
@@ -6,6 +6,7 @@ const NAV = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/products', label: 'Products', icon: Package },
   { to: '/admin/categories', label: 'Categories', icon: Tag },
+  { to: '/admin/brands', label: 'Brands', icon: Tags },
   { to: '/admin/orders', label: 'Orders', icon: ShoppingCart },
   { to: '/admin/customers', label: 'Customers', icon: Users },
   { to: '/admin/reviews', label: 'Reviews', icon: Star },
@@ -14,6 +15,7 @@ const NAV = [
   { to: '/admin/promotions', label: 'Promotions', icon: Boxes },
   { to: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/admin/messages', label: 'Messages', icon: MessageSquare },
+  { to: '/admin/settings', label: 'Settings', icon: SettingsIcon },
 ];
 
 export default function AdminLayout() {
