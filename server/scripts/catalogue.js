@@ -65,6 +65,51 @@ export const CATALOGUE = [
     { name: 'White', hex: '#B8B9BB' },
     { upper: 'Leather high-top', sole: 'Cupsole rubber', weight: '402 g', drop: '9 mm', cushioning: 'Medium' },
     ['basketball', 'high-top', 'leather'], { rating: 4.7, numReviews: 38, featured: true }),
+
+  // Kids and trail. Same rule as above: one photograph per product, and the copy
+  // stays with what that photograph shows instead of inventing materials or numbers.
+  P('Little Runner 01', 'Sneakers', 'kids', 6900, null,
+    { name: 'Oat', hex: '#D9D2C2' },
+    { upper: 'Synthetic leather and mesh', sole: 'Rubber', weight: '', drop: '', cushioning: '' },
+    ['kids', 'school', 'everyday'], {
+      rating: 0, numReviews: 0,
+      desc: "A soft everyday kids' shoe with two hook-and-loop straps, a padded collar and a flexible rubber sole. The heel pull tabs help small hands get them on.",
+    }),
+  P('Playground 02', 'Sports Shoes', 'kids', 7900, 6900,
+    { name: 'Violet', hex: '#7B4B8E' },
+    { upper: 'Mesh with a padded collar', sole: 'Rubber', weight: '', drop: '', cushioning: '' },
+    ['kids', 'playground', 'sport'], {
+      rating: 0, numReviews: 0,
+      desc: 'A bright kids trainer with a padded collar, bungee lacing and a hook-and-loop strap over the top. The outsole is cut deep for grip on wet playgrounds.',
+    }),
+  P('School Day 03', 'Sports Shoes', 'kids', 6400, null,
+    { name: 'Silver', hex: '#B2B3B5' },
+    { upper: 'Mesh and synthetic overlays', sole: 'Rubber', weight: '', drop: '', cushioning: '' },
+    ['kids', 'school', 'lace-up'], {
+      rating: 0, numReviews: 0,
+      desc: "A lace-up kids' shoe with a mesh upper, a padded red lining and a rubber outsole. The kind of shape that survives a whole school week.",
+    }),
+  P('Ridge Line 01', 'Trail', 'men', 17900, null,
+    { name: 'Taupe', hex: '#9A8F82' },
+    { upper: 'Reinforced mesh', sole: 'Lugged rubber', weight: '', drop: '', cushioning: '' },
+    ['trail', 'off-road', 'grip'], {
+      rating: 0, numReviews: 0,
+      desc: 'A low-profile trail shoe with a wide toe box, a rubber toe bumper and a deep lugged outsole for loose ground. The upper is mesh with a reinforced cage around the midfoot.',
+    }),
+  P('Summit Grip 02', 'Trail', 'unisex', 16900, 14900,
+    { name: 'Sage', hex: '#8A8E7A' },
+    { upper: 'Knit and mesh', sole: 'Wrapped rubber', weight: '', drop: '', cushioning: '' },
+    ['trail', 'all-terrain', 'grip'], {
+      rating: 0, numReviews: 0,
+      desc: 'A trail runner with a knit-and-mesh upper, a reinforced toe bumper and a rubber outsole that wraps up around the heel and forefoot.',
+    }),
+  P('Switchback 03', 'Trail', 'men', 19900, null,
+    { name: 'Black', hex: '#2F2F31' },
+    { upper: 'Closed mesh', sole: 'Lugged rubber', weight: '', drop: '', cushioning: '' },
+    ['trail', 'technical', 'grip'], {
+      rating: 0, numReviews: 0,
+      desc: 'A technical trail shoe with quick-pull lacing, a protective toe cap and a lugged rubber outsole. The closed mesh upper keeps grit out on long descents.',
+    }),
 ];
 
 export const slugFor = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');

@@ -15,3 +15,9 @@ Every product photograph in `client/public/images/products/` is an openly licens
 - **apex-trainer-0.jpg** - Oca-low-washed-black-contrast-thread-canvas-sneaker.png - CARIUMA - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Oca-low-washed-black-contrast-thread-canvas-sneaker.png
 - **court-grip-0.jpg** - Paar witte sneakers, merk G-Unit, maat 40, objectnr 87415-7.A-B.JPG - G-Unit - CC BY-SA 3.0 - https://commons.wikimedia.org/wiki/File:Paar_witte_sneakers,_merk_G-Unit,_maat_40,_objectnr_87415-7.A-B.JPG
 - **rim-high-0.jpg** - Converse Jack Purcell sneakers on white canvas.jpg - Mizael Contreras - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Converse_Jack_Purcell_sneakers_on_white_canvas.jpg
+- **little-runner-01-0.jpg** - A pair of kids sneakers.jpg - Xzpq - CC0 - https://commons.wikimedia.org/wiki/File:A_pair_of_kids_sneakers.jpg
+- **playground-02-0.jpg** - Stride rite sneakers 10101.jpeg - Zoe1013 - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Stride_rite_sneakers_10101.jpeg
+- **school-day-03-0.jpg** - Sportschuh 35ab.jpg - OnkelJohn - CC BY-SA 3.0 - https://commons.wikimedia.org/wiki/File:Sportschuh_35ab.jpg
+- **ridge-line-01-0.jpg** - Altra trail running shoe, Lone Peak, side view.jpg - IceCreamForEveryone - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Altra_trail_running_shoe,_Lone_Peak,_side_view.jpg
+- **summit-grip-02-0.jpg** - Mizuno Wave Ibuki 2.jpg - Petar Milošević - CC BY-SA 4.0 - https://commons.wikimedia.org/wiki/File:Mizuno_Wave_Ibuki_2.jpg
+- **switchback-03-0.jpg** - Salomon XA PRO 3D trail running shoe.jpg - JaredMcKenzie - CC0 - https://commons.wikimedia.org/wiki/File:Salomon_XA_PRO_3D_trail_running_shoe.jpg

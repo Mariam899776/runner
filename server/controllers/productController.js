@@ -6,6 +6,7 @@ import Review from '../models/Review.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { ok, page } from '../utils/respond.js';
 import { notFound } from '../utils/ApiError.js';
+import { resolveCategoryFilter } from '../utils/category-filter.js';
 
 const SORTS = {
   featured: { featured: -1, createdAt: -1 },
@@ -29,7 +30,6 @@ function escapeRegex(value) {
 function buildQuery(params) {
   const filter = { active: true };
 
-  if (params.category) filter.category = params.category;
   if (params.brand) filter.brand = params.brand;
   if (params.gender && params.gender !== 'all') filter.gender = params.gender;
   if (params.color) filter['colors.name'] = new RegExp(`^${escapeRegex(params.color)}$`, 'i');
@@ -52,6 +52,9 @@ function buildQuery(params) {
 export const listProducts = asyncHandler(async (req, res) => {
   const params = req.validatedQuery || {};
   const filter = buildQuery(params);
+  // A category can arrive as a Mongo id (filter panel) or a slug (shop links).
+  const categoryFilter = await resolveCategoryFilter(params.category);
+  if (categoryFilter) filter.category = categoryFilter._id;
   const limit = Math.min(Number(params.limit) || 12, 48);
   const pageNum = Math.max(Number(params.page) || 1, 1);
   const sort = SORTS[params.sort] || SORTS.featured;
