@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import validate from '../utils/validate.js';
-import { asyncHandler } from '../utils/asyncHandler.js';
 import { requireAdmin, requireAuth } from '../middleware/auth.js';
 import { authLimiter, checkoutLimiter, contactLimiter, writeLimiter } from '../middleware/rateLimits.js';
 
@@ -17,18 +16,6 @@ import * as admin from '../controllers/adminController.js';
 const router = Router();
 
 /* ------------------------------ public ------------------------------ */
-// TEMPORARY: one-time catalogue reload from inside the deployment's network, so the
-// six new products reach the live database. Only the SHA-256 of the token is stored
-// here, and this route is removed again in the next commit.
-router.post('/bootstrap', asyncHandler(async (req, res) => {
-  const { createHash } = await import('node:crypto');
-  const hash = createHash('sha256').update(String(req.get('x-bootstrap-token') || '')).digest('hex');
-  if (hash !== '46b06e331cbf79eafc81ceb0cccfd5bed1872bfe5088c2d72545b32c3deb7c02') return res.status(404).json({ success: false, message: 'Not found.' });
-  const { run } = await import('../scripts/seed.js');
-  await run({ disconnect: false });
-  return res.json({ success: true, data: { seeded: true } });
-}));
-
 router.get('/health', site.health);
 
 const productQuery = z.object({
