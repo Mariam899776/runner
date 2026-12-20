@@ -220,7 +220,3 @@ Covers pricing and shipping rules, the unconfigured-database behaviour, JSON 404
 ## License
 
 MIT.
-
-## How this was built
-
-Built by Mariam Shebl with an AI assistant as pair programmer: she set the requirements, the stack, the design direction and the review standard, and the assistant wrote code, ran it and reported back. Every commit is hers; nothing was generated without being run.
